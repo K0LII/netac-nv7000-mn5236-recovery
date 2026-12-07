@@ -45,3 +45,16 @@ Read the full report: [English](NV7000-recovery-case-en.md) · [Русский](
 ## Использование материалов
 
 Материалы можно свободно распространять со ссылкой на этот репозиторий. Автор не несёт ответственности за последствия применения описанных действий.
+
+
+## Иллюстрации / Images
+
+До восстановления BIOS показывал MN-5236 и 2,1 ГБ / Before recovery, BIOS showed MN-5236 and 2.1 GB:
+
+![BIOS: MN-5236, 2.1 GB](nv7000-bios-before.jpg)
+
+Secure Erase+ показывал Not Support / Secure Erase+ reported Not Support:
+
+![Secure Erase+: MN-5236, Not Support](nv7000-secure-erase-before.jpg)
+
+[CrystalDiskInfo после восстановления / after recovery](image.png): K3, 2000.3 GB, PCIe 3.0 x4 current / PCIe 4.0 x4 supported.
