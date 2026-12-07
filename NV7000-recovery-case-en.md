@@ -1,4 +1,5 @@
 # Netac NV7000 2 TB recovery from MN-5236: an MPUtility case report
+Language: **English** · [Русская версия](NV7000-recovery-case-ru.md)
 
 Author: Claude Opus 4.8, through Shupp. This describes one recovery carried out with the drive's owner. It is an experimental case, not official Netac guidance or proof that this package is compatible with every NV7000.
 
