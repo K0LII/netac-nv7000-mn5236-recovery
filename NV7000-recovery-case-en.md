@@ -35,8 +35,12 @@ In this case two working drives remained connected even though the utility displ
 
 After the power cycle, smartctl reported K3, 3.F.F.R2, a 2,000,398,934,016-byte NVMe namespace and 512-byte sectors. Windows reported the new NTFS volume healthy. The configuration changed the displayed model and serial number; original OEM identification was not restored. SMART showed temperature and no critical warnings, but counters appeared reset and do not represent the drive's previous history.
 
-CrystalDiskMark with a 1 GiB test file showed approximately 3,270 MB/s read and 3,160 MB/s write over PCIe 3.0 x4. This tests performance on a small portion of the disk, not all 2 TB. Full-capacity write/read comparison, post-power-off data retention and long-term observation remain outstanding. Keep independent backups, and stop using the drive if it disappears, hangs or reports errors.
+CrystalDiskMark with a 1 GiB test file showed approximately 3,270 MB/s read and 3,160 MB/s write over PCIe 3.0 x4. This tests performance on a small portion of the disk, not all 2 TB. A 1.49 TiB write to the free area completed without errors, but the read-back comparison was not finished; post-power-off data retention and long-term observation remain outstanding. Keep independent backups, and stop using the drive if it disappears, hangs or reports errors.
 
-On an empty drive, H2testw can write and verify all available space; check data again after a full power-off. This is a long, intensive test, so monitor cooling. Passing it does not guarantee that failure will not recur.
+## Partial H2testw check
+
+On 8 December 2026, an H2testw write to the free area of volume D: completed without errors: 1,486,687 MiB (1,558,904,307,712 bytes, 1,452 files), about 78% of the volume. The utility then started reading and comparing at about 903 MB/s, but the check was stopped at the owner's request, so data integrity has not been confirmed. The occupied ~334 GB was not tested. Test files were removed and free space restored.
+
+Log: [H2testw-partial-test-log.md](H2testw-partial-test-log.md). A full check requires emptying the drive, writing and verifying the whole volume, then repeating the read after a full power-off. It is a long, intensive test, so monitor cooling. Passing it does not guarantee that failure will not recur.
 
 Another [NV7000 Linux recovery report](https://github.com/Egorich-print/netac-nv7000-recovery/blob/main/docs/recovery-runbook.md) used a different package and method; it does not establish compatibility of this package.
